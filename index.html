@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electricity Bill Calculator</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+
+<div class="bg-white rounded-xl shadow-lg w-full max-w-4xl p-6">
+  <h1 class="text-2xl font-bold text-gray-800 text-center mb-6">
+    Industrial Electricity Bill Calculator
+  </h1>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div>
+      <label class="block text-sm font-medium text-gray-700">Total kWh in month</label>
+      <input type="number" id="totalKwh" value="54000" step="0.01" 
+        class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200 p-2">
+    </div>
+    <div>
+      <label class="block text-sm font-medium text-gray-700">Operating hours/day</label>
+      <input type="number" id="hoursPerDay" value="12" step="0.01" 
+        class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200 p-2">
+    </div>
+    <div>
+      <label class="block text-sm font-medium text-gray-700">WBP hours/day (peak)</label>
+      <input type="number" id="wbpHours" value="3" step="0.01" 
+        class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200 p-2">
+    </div>
+    <div>
+      <label class="block text-sm font-medium text-gray-700">K factor (peak multiplier)</label>
+      <input type="number" id="kFactor" value="1.4" step="0.01" 
+        class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200 p-2">
+    </div>
+    <div>
+      <label class="block text-sm font-medium text-gray-700">Base tariff per kWh (Rp)</label>
+      <input type="number" id="tariff" value="1035.78" step="0.01" 
+        class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200 p-2">
+    </div>
+    <div>
+      <label class="block text-sm font-medium text-gray-700">PPJ % (tax)</label>
+      <input type="number" id="ppjPercent" value="3" step="0.01" 
+        class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200 p-2">
+    </div>
+    <div>
+      <label class="block text-sm font-medium text-gray-700">Materai (Rp)</label>
+      <input type="number" id="materai" value="6000" step="0.01" 
+        class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring focus:ring-blue-200 p-2">
+    </div>
+  </div>
+
+  <div id="resultBox" class="mt-6 bg-gray-50 p-4 rounded-lg border border-gray-200 active">
+    <p class="text-sm text-gray-600">E_WBP: <span id="eWbp"></span> kWh</p>
+    <p class="text-sm text-gray-600">E_LWBP: <span id="eLwbp"></span> kWh</p>
+    <p class="text-sm text-gray-600">Rate WBP: <span id="rateWbp"></span> / kWh</p>
+    <p class="text-sm text-gray-600">Rate LWBP: <span id="rateLwbp"></span> / kWh</p>
+    <p class="text-sm text-gray-600">Cost WBP: <span id="costWbp"></span></p>
+    <p class="text-sm text-gray-600">Cost LWBP: <span id="costLwbp"></span></p>
+    <p class="text-sm text-gray-600">Energy Total: <span id="energyTotal"></span></p>
+    <p class="text-sm text-gray-600">PPJ: <span id="ppj"></span></p>
+    <p class="text-sm text-gray-600">Materai: <span id="materaiOut"></span></p>
+    <p class="text-lg font-bold text-green-600 mt-2">Grand Total: <span id="grandTotal"></span></p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
